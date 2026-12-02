@@ -3,6 +3,8 @@ import { foo, noteLengths } from './utils';
 import { Row, chton } from './Row';
 import { Button } from '/src/components/Button';
 import './style.css';
+import * as s from './MusicXMLPlayer.css';
+
 const NE = ({ len, handleNote, index, note }) => {
   const [type, setType] = useState(len.type)
   const [dots, setDots] = useState(len.dots);
@@ -10,7 +12,9 @@ const NE = ({ len, handleNote, index, note }) => {
   const [hasRest, setHasRest] = useState(len.hasRest);
   const [restType, setRestType] = useState(len.restType);
   const [restDots, setRestDots] = useState(len.restDots);
-  return (<div className="box">
+
+  return (
+    <section className={s.panel}>
       <h3>{index + 1}: {note}</h3>
       <label>
         Note type:
@@ -26,7 +30,10 @@ const NE = ({ len, handleNote, index, note }) => {
         Octave:
         <input type="number" value={octave} onChange={e => setOctave(e.target.value)} />
       </label>
-      <label>Initial rest:<input type="checkbox" value={hasRest} onChange={e => setHasRest(e.target.checked)} /></label>
+      <label>
+        Initial rest:
+        <input type="checkbox" value={hasRest} onChange={e => setHasRest(e.target.checked)} />
+      </label>
       <label>
         Rest Note type:
         <select value={restType} onChange={e => setRestType(Number(e.target.value))}>
@@ -37,10 +44,11 @@ const NE = ({ len, handleNote, index, note }) => {
         Rest Dots:
         <input type="number" value={restDots} onChange={e => setRestDots(e.target.value)} />
       </label>
-
       <Button size="small" onClick={() => handleNote({ octave, type, dots, hasRest, restType, restDots, index })}>Set</Button>
-    </div>);
+    </section>
+  );
 };
+
 export const RowPanel = ({ generate }) => {
   const [row, setRow] = useState(new Row([0,1,2,3,4,5,6,7,8,9,10,11]));
   const [row2d, setRow2d] = useState('');
