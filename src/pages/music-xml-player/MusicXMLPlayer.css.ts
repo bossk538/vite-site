@@ -30,3 +30,35 @@ export const row = style({
 
 export const swatches = style({ display: 'flex' });
 export const swatch = style({ flex: 1, height: vars.dimension.space.lg });
+export const canvas = style({
+  border: '1px solid #ccc',
+  padding: '10px',
+  minHeight: '400px',
+  backgroundColor: '#fff',
+  overflowX: 'auto',
+  width: '75vw',
+});
+/*
+.MusicXMLPlayer {
+  padding: 20px;
+  font-family: sans-serif;
+  max-width: 1000px;
+  margin: 0;
+}
+.MusicXMLPlayer main {
+  display: flex;
+  justify-content: flex-start;
+}
+.RowPanel {
+  width: 24vw;
+}
+.RowPanel ul {
+  list-style: none;
+}
+.RowPanel .box {
+	padding: 4px;
+	border: 4px double #ccc;
+	border-radius: 4px;
+	margin: 4px;
+}
+*/

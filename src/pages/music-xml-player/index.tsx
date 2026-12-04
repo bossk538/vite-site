@@ -4,6 +4,7 @@ import AudioPlayer from 'osmd-audio-player';
 import { RowPanel } from './RowPanel';
 import { Button } from '/src/components/Button';
 import './style.css';
+import * as s from './MusicXMLPlayer.css';
 
 export default function MusicXMLPlayer() {
   const [musicXmlData, setMusicXmlData] = useState(null);
@@ -159,7 +160,7 @@ export default function MusicXMLPlayer() {
       <main>
         <RowPanel generate={generateScore} />
         {/* Visual Canvas Target */}
-        <div ref={divRef} className="canvas" />
+        <div ref={divRef} className={s.canvas} />
       </main>
     </div>
   );
