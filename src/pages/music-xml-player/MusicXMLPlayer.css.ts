@@ -8,6 +8,10 @@ export const grid = style({
   gridTemplateColumns: 'repeat(auto-fit, minmax(22rem, 1fr))',
 });
 
+globalStyle('body', {
+  background: vars.color.surface,
+});
+
 export const panel = style({
   background: vars.color.surface,
   color: vars.color.text,
@@ -17,6 +21,28 @@ export const panel = style({
   display: 'flex',
   flexDirection: 'column',
   gap: vars.dimension.space.md,
+  border: '5px solid magenta',
+  borderRadius: '15px',
+  margin: '10px'
+});
+
+export const mainContent = style({
+  background: vars.color.surface,
+  color: vars.color.text,
+  fontFamily: vars.font.family.body,
+  lineHeight: vars.font.lineHeight.normal,
+  padding: '20px',
+  maxWidth: '1000px',
+  margin: 0,
+});
+
+globalStyle(`${mainContent} main`, {
+  display: 'flex',
+  justifyContent: 'flex-start',
+});
+
+globalStyle(`${panel} ul`, {
+  listStyle: 'none',
 });
 
 export const heading = style({ margin: 0, fontSize: vars.font.size.large });
@@ -39,21 +65,8 @@ export const canvas = style({
   width: '75vw',
 });
 /*
-.MusicXMLPlayer {
-  padding: 20px;
-  font-family: sans-serif;
-  max-width: 1000px;
-  margin: 0;
-}
-.MusicXMLPlayer main {
-  display: flex;
-  justify-content: flex-start;
-}
 .RowPanel {
   width: 24vw;
-}
-.RowPanel ul {
-  list-style: none;
 }
 .RowPanel .box {
 	padding: 4px;

@@ -117,7 +117,7 @@ export default function MusicXMLPlayer() {
   };
 
   return (
-    <div className="MusicXMLPlayer">
+    <div className={s.mainContent}>
       <nav>
         {/* Upload controls */}
         <div style={{ marginBottom: '15px' }}>

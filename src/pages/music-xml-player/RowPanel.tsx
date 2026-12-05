@@ -83,7 +83,7 @@ export const RowPanel = ({ generate }) => {
     generate(xmlData);
   };
 
-  return (<div className="RowPanel"><form>
+  return (<div className={s.panel}><form>
     <ul>
       <li><h2>Create Row</h2></li>
       <li><p>some random text</p></li>
