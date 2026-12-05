@@ -5,6 +5,16 @@ import { Button } from '/src/components/Button';
 import { NoteEntry } from './NoteEntry';
 import './style.css';
 import * as s from './MusicXMLPlayer.css';
+import * as styles from "/src/components/modal.css";
+import {
+  Modal,
+  ModalClose,
+  ModalContent,
+  ModalDescription,
+  ModalFooter,
+  ModalTitle,
+  ModalTrigger,
+} from "/src/components/Modal";
 
 export const RowPanel = ({ generate }) => {
   const [row, setRow] = useState(new Row([0,1,2,3,4,5,6,7,8,9,10,11]));
@@ -20,6 +30,13 @@ export const RowPanel = ({ generate }) => {
     restDots: 0,
     index,
   })));
+   const [open, setOpen] = React.useState(false);
+    const [name, setName] = React.useState("report.pdf");
+
+    const handleOpenChange = (next: boolean) => {
+      setOpen(next);
+      args.onOpenChange?.(next);
+    };
   const handleGenerate = (e, lo) => {
     const row2 = createRow2(row);
     const xmlData = foo(row.clone(), program, row2, nmeasures, lo ?? lengths);
@@ -86,6 +103,32 @@ export const RowPanel = ({ generate }) => {
   return (<div className={s.panel}><form>
     <ul>
       <li><h2>Create Row</h2></li>
+      <li>
+        <Modal open={open} onOpenChange={handleOpenChange}>
+          <ModalTrigger>Rename file</ModalTrigger>
+
+          <ModalContent>
+            <ModalTitle>Rename file</ModalTitle>
+
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                handleOpenChange(false);
+              }}
+            >
+              <label htmlFor="file-name">File name</label>{" "}
+              <input id="file-name" value={name} onChange={(e) => setName(e.target.value)} />
+
+              <ModalFooter>
+                <ModalClose>Cancel</ModalClose>
+                <button type="submit" className={styles.button}>
+                  Save
+                </button>
+              </ModalFooter>
+            </form>
+          </ModalContent>
+        </Modal>
+      </li>
       <li><p>some random text</p></li>
       <li><label>Row2 (P,I,R,IR,RI + #):<input type="text" value={row2d} onChange={handleRow2} /></label></li>
       <li><label>Program:<input type="text" value={program} onChange={e => setProgram(e.target.value)} /></label></li>
