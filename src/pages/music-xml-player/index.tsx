@@ -158,7 +158,7 @@ export default function MusicXMLPlayer() {
       </nav>
 
       <main>
-        <RowPanel generate={generateScore} musicXmlData={musicXmlData} />
+        <RowPanel generate={generateScore} />
         {/* Visual Canvas Target */}
         <div ref={divRef} className={s.canvas} />
       </main>

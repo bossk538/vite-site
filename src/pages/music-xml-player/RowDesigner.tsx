@@ -2,10 +2,12 @@ import React, { useRef, useState, useEffect } from 'react';
 import { OpenSheetMusicDisplay as OSMD } from 'opensheetmusicdisplay';
 import AudioPlayer from 'osmd-audio-player';
 import * as s from './MusicXMLPlayer.css';
+import { foo2 } from './utils';
 
-export const RowDesigner = ({ row, setRow, handleRowUpdate, musicXmlData }) => {
+export const RowDesigner = ({ row, setRow, handleRowUpdate }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isPlayerReady, setIsPlayerReady] = useState(false);
+  const [currRow, setCurrRow] = useState(row);
   
   const divRef = useRef(null);
   const osmdRef = useRef(null);
@@ -42,6 +44,7 @@ export const RowDesigner = ({ row, setRow, handleRowUpdate, musicXmlData }) => {
   useEffect(() => {
   console.log(`EFFECT2`, osmdRef, playerRef);
     //if (musicXmlData && osmdRef.current && playerRef.current) {
+    const musicXmlData = foo2(currRow);
     if (musicXmlData && osmdRef.current) {
       setIsPlayerReady(false);
       setIsPlaying(false);
@@ -60,7 +63,7 @@ export const RowDesigner = ({ row, setRow, handleRowUpdate, musicXmlData }) => {
         })
         .catch((err) => console.error("Error loading file:", err));
     }
-  }, [musicXmlData, osmdRef.current, playerRef.current]);
+  }, [osmdRef.current, playerRef.current]);
 
   // 4. Play/Pause Controller
   const handlePlayPause = async () => {
@@ -93,29 +96,3 @@ export const RowDesigner = ({ row, setRow, handleRowUpdate, musicXmlData }) => {
     </div>
   );
 };
-
-/*
-export default function MusicXMLPlayer() {
-
-  return (
-    <div className={s.mainContent}>
-      <nav>
-        {musicXmlData && (
-          <div style={{ marginBottom: '15px' }}>
-            <Button
-              onClick={handlePlayPause}
-              disabled={!isPlayerReady}
-              {!isPlayerReady ? 'Loading Synthesizer...' : isPlaying ? 'Pause' : 'Play Audio'}
-            </Button>
-          </div>
-        )}
-      </nav>
-
-      <main>
-        <RowPanel generate={generateScore} />
-        <div ref={divRef} className={s.canvas} />
-      </main>
-    </div>
-  );
-}
-*/

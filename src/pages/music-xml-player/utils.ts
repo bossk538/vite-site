@@ -184,3 +184,40 @@ export const foo = (row, text, row2, nmeasures, lengths) => {
   out.push(`</score-partwise>`);
   return out.join('');
 };
+
+export const foo2 = (row) => {
+  const out = [];
+  const notes = row.pitches().map(({ step, alter, octave }) => `
+    <note>
+      <staff>1</staff>
+      <voice>1</voice>
+      <type>1</type>
+      <duration>1</duration>
+      <pitch>
+        <step>${step}</step>
+        <alter>${alter}</alter>
+        <octave>${octave}</octave>
+      </pitch>
+    </note>
+  `);
+  console.log(`NOTES: `, notes);
+  out.push(`<?xml version="1.0" encoding="UTF-8"?>`);
+  out.push(`<score-partwise version="4.0">`);
+  out.push(`  <part-list>`);
+  out.push(`    <score-part id="theToneRow">
+                    <midi-instrument id="P1-I1">
+                      <midi-channel>1</midi-channel>
+                      <midi-program>41</midi-program>
+                      <volume>100</volume>
+                    </midi-instrument>`);
+  out.push(`    </score-part`);
+  out.push(`  </part-list>`);
+  out.push(`  <part id="theToneRow">
+                <measure>
+                ${notes.join('')}
+                </measure>
+              </part>
+           `);
+  out.push(`</score-partwise>`);
+  return out.join('');
+};

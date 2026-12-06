@@ -17,7 +17,7 @@ import {
 } from "/src/components/Modal";
 import { RowDesigner } from './RowDesigner';
 
-export const RowPanel = ({ generate, musicXmlData }) => {
+export const RowPanel = ({ generate }) => {
   const [row, setRow] = useState(new Row([0,1,2,3,4,5,6,7,8,9,10,11]));
   const [row2d, setRow2d] = useState('');
   const [program, setProgram] = useState('');
@@ -118,7 +118,7 @@ export const RowPanel = ({ generate, musicXmlData }) => {
                 handleOpenChange(false);
               }}
             >
-              <RowDesigner row={row} setRow={setRow} musicXmlData={musicXmlData} />
+              <RowDesigner row={row} setRow={setRow} />
 
               <ModalFooter>
                 <ModalClose>Cancel</ModalClose>

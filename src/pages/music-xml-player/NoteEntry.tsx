@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { foo, noteLengths } from './utils';
-import { Row, chton } from './Row';
+import { Row } from './Row';
 import { Button } from '/src/components/Button';
 import './style.css';
 import * as s from './MusicXMLPlayer.css';
