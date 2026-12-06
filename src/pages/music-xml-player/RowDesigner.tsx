@@ -13,6 +13,7 @@ export const RowDesigner = ({ row, setRow, handleRowUpdate, musicXmlData }) => {
 
   // 1. Initialize OSMD and Audio Player once on mount
   useEffect(() => {
+  console.log(`EFFECT1`, osmdRef, playerRef);
     if (divRef.current && !osmdRef.current) {
       osmdRef.current = new OSMD(divRef.current, {
         autoResize: true,
@@ -20,10 +21,10 @@ export const RowDesigner = ({ row, setRow, handleRowUpdate, musicXmlData }) => {
       });
       
       setTimeout(() => {
-      playerRef.current = new AudioPlayer();
+        playerRef.current = new AudioPlayer();
       
-      // Sync player events to toggle play state if audio ends naturally
-      playerRef.current.on('end', () => setIsPlaying(false));
+        // Sync player events to toggle play state if audio ends naturally
+        playerRef.current.on('end', () => setIsPlaying(false));
       }, 100);
     }
 
@@ -39,8 +40,9 @@ export const RowDesigner = ({ row, setRow, handleRowUpdate, musicXmlData }) => {
 
   // 2. Load and render new MusicXML files into both the visual and audio engines
   useEffect(() => {
-  console.log(`EFFECT`, musicXmlData, osmdRef, playerRef);
-    if (musicXmlData && osmdRef.current && playerRef.current) {
+  console.log(`EFFECT2`, osmdRef, playerRef);
+    //if (musicXmlData && osmdRef.current && playerRef.current) {
+    if (musicXmlData && osmdRef.current) {
       setIsPlayerReady(false);
       setIsPlaying(false);
       
@@ -58,7 +60,7 @@ export const RowDesigner = ({ row, setRow, handleRowUpdate, musicXmlData }) => {
         })
         .catch((err) => console.error("Error loading file:", err));
     }
-  }, [musicXmlData]);
+  }, [musicXmlData, osmdRef.current, playerRef.current]);
 
   // 4. Play/Pause Controller
   const handlePlayPause = async () => {
