@@ -15,8 +15,9 @@ import {
   ModalTitle,
   ModalTrigger,
 } from "/src/components/Modal";
+import { RowDesigner } from './RowDesigner';
 
-export const RowPanel = ({ generate }) => {
+export const RowPanel = ({ generate, musicXmlData }) => {
   const [row, setRow] = useState(new Row([0,1,2,3,4,5,6,7,8,9,10,11]));
   const [row2d, setRow2d] = useState('');
   const [program, setProgram] = useState('');
@@ -33,10 +34,11 @@ export const RowPanel = ({ generate }) => {
    const [open, setOpen] = React.useState(false);
     const [name, setName] = React.useState("report.pdf");
 
-    const handleOpenChange = (next: boolean) => {
-      setOpen(next);
-      args.onOpenChange?.(next);
-    };
+  const handleOpenChange = (next: boolean) => {
+    setOpen(next);
+    //args.onOpenChange?.(next);
+  };
+
   const handleGenerate = (e, lo) => {
     const row2 = createRow2(row);
     const xmlData = foo(row.clone(), program, row2, nmeasures, lo ?? lengths);
@@ -105,10 +107,10 @@ export const RowPanel = ({ generate }) => {
       <li><h2>Create Row</h2></li>
       <li>
         <Modal open={open} onOpenChange={handleOpenChange}>
-          <ModalTrigger>Rename file</ModalTrigger>
+          <ModalTrigger>Edit Row</ModalTrigger>
 
           <ModalContent>
-            <ModalTitle>Rename file</ModalTitle>
+            <ModalTitle>Row Designer</ModalTitle>
 
             <form
               onSubmit={(event) => {
@@ -116,8 +118,7 @@ export const RowPanel = ({ generate }) => {
                 handleOpenChange(false);
               }}
             >
-              <label htmlFor="file-name">File name</label>{" "}
-              <input id="file-name" value={name} onChange={(e) => setName(e.target.value)} />
+              <RowDesigner row={row} setRow={setRow} musicXmlData={musicXmlData} />
 
               <ModalFooter>
                 <ModalClose>Cancel</ModalClose>
